@@ -1,22 +1,20 @@
 @import "tailwindcss";
-
-:root {
-  --background: #1b2f33;
-  --foreground: #f8fafc;
-  --card: rgba(255, 255, 255, 0.08);
-  --border: rgba(255, 255, 255, 0.14);
-  --accent: #ef3054;
-  --muted: rgba(255, 255, 255, 0.7);
-}
-
-html,
-body {
-  height: 100%;
-}
-
 body {
   margin: 0;
-  background: linear-gradient(135deg, #1b2f33, #28502e, #47682c);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  font-family: var(--font-body), sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(255, 149, 140, 0.16), transparent 30%),
+    radial-gradient(circle at top right, rgba(202, 97, 195, 0.14), transparent 28%),
+    linear-gradient(135deg, #2d0c36 0%, #441151 35%, #883677 100%);
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), sans-serif;
 }

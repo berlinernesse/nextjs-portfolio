@@ -1,9 +1,28 @@
 import type { Metadata } from "next";
+import { Archivo, Hind, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 
+const archivo = Archivo({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-heading",
+});
+
+const hind = Hind({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-body",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-accent",
+});
+
 export const metadata: Metadata = {
-  title: "NES Portfolio",
+  title: "NessyBerlin Portfolio",
   description: "Portfolio website built with Next.js",
 };
 
@@ -13,14 +32,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${archivo.variable} ${hind.variable} ${ibmPlexMono.variable}`}
+    >
       <body>
-        <div className="min-h-screen px-6 py-6">
-          <div className="mx-auto flex min-h-[calc(100vh-3rem)] max-w-6xl flex-col gap-6">
+        <div className="min-h-screen px-6 py-6 md:px-10">
+          <div className="mx-auto flex min-h-screen max-w-7xl flex-col">
             <Navbar />
-            <main className="flex-1 rounded-3xl border border-white/15 bg-white/10 p-8 backdrop-blur-md">
-              {children}
-            </main>
+            <main className="flex-1 px-2 py-10 md:px-4">{children}</main>
           </div>
         </div>
       </body>
